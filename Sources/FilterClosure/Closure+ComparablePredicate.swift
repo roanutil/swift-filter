@@ -17,6 +17,7 @@ extension Closure: ComparablePredicate where Value: Comparable {
     public static func build(from filter: ComparableFilter<Value>,
                              on keyPath: KeyPath<Root, Value>) -> (@Sendable (Root) -> Bool)
     {
+        nonisolated(unsafe) let keyPath = keyPath
         switch filter {
         case let .lessThan(bound):
             return { $0[keyPath: keyPath] < bound }

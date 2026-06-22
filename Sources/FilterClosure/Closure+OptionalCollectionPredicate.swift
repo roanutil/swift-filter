@@ -17,6 +17,7 @@ extension Closure: OptionalCollectionPredicate where Value: Collection, Value: E
     public static func build(from filter: CollectionFilter<Value>.Optional,
                              on keyPath: KeyPath<Root, Value?>) -> (@Sendable (Root) -> Bool)
     {
+        nonisolated(unsafe) let keyPath = keyPath
         switch filter {
         case let .orNil(subFilter):
             { value in

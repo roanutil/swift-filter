@@ -17,6 +17,7 @@ extension Closure: EquatablePredicate where Value: Equatable {
     public static func build(from filter: EquatableFilter<Value>,
                              on keyPath: KeyPath<Root, Value>) -> (@Sendable (Root) -> Bool)
     {
+        nonisolated(unsafe) let keyPath = keyPath
         switch filter {
         case let .equalTo(requiredValue):
             return { $0[keyPath: keyPath] == requiredValue }

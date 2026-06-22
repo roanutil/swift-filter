@@ -20,6 +20,7 @@ extension Closure: CollectionPredicate where Value: Collection, Value: Equatable
     public static func build(from filter: CollectionFilter<Value>,
                              on keyPath: KeyPath<Root, Value>) -> (@Sendable (Root) -> Bool)
     {
+        nonisolated(unsafe) let keyPath = keyPath
         switch filter {
         case let .isIn(values):
             if #available(iOS 16, macOS 13, watchOS 9, tvOS 16, macCatalyst 16, *) {
