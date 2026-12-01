@@ -26,7 +26,7 @@ jobs:
       - name: Lint
         run: swiftlint lint --quiet
   macos-test:
-    runs-on: macos-14
+    runs-on: macos-latest
     environment: default
     steps:
       - uses: actions/checkout@v3
