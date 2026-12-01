@@ -16,8 +16,11 @@ public protocol OptionalAnyEquatablePredicate: AnyEquatablePredicate {
     ///  - keyPath: KeyPath<Root, Value?>
     /// - Returns
     ///  - Output
-    static func build<Value>(from filter: EquatableFilter<Value>.Optional, on keyPath: KeyPath<some Any, Value?>)
-        -> Output where Value: Equatable
+    static func build<Value: Equatable>(
+        from filter: EquatableFilter<Value>.Optional,
+        on keyPath: KeyPath<some Any, Value?>
+    )
+        -> Output
 }
 
 extension OptionalAnyEquatablePredicate {

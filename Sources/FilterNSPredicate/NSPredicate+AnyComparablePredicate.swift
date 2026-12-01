@@ -15,10 +15,10 @@ extension NSPredicate: AnyComparablePredicate {
     /// - Parameter filter: An instance of ComparableFilter representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Comparable>(
         from filter: ComparableFilter<Value>,
         on keyPath: KeyPath<some Any, Value>
-    ) -> NSPredicate where Value: Comparable {
+    ) -> NSPredicate {
         switch filter {
         case let .lessThan(value):
             NSExpression(forKeyPath: keyPath).lessThan(NSExpression(forConstantValue: value))
@@ -49,10 +49,10 @@ extension NSPredicate: AnyComparablePredicate {
     /// NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Comparable>(
         from filter: ComparableFilter<Value>,
         on keyPath: KeyPath<some Any, Value?>
-    ) -> NSPredicate where Value: Comparable {
+    ) -> NSPredicate {
         switch filter {
         case let .lessThan(value):
             NSExpression(forKeyPath: keyPath).lessThan(NSExpression(forConstantValue: value))

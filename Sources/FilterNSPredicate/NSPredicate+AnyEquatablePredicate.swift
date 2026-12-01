@@ -15,10 +15,10 @@ extension NSPredicate: AnyEquatablePredicate {
     /// - Parameter filter: An instance of EquatableFilter representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Equatable>(
         from filter: EquatableFilter<Value>,
         on keyPath: KeyPath<some Any, Value>
-    ) -> NSPredicate where Value: Equatable {
+    ) -> NSPredicate {
         switch filter {
         case let .equalTo(value):
             NSExpression(forKeyPath: keyPath).equalTo(NSExpression(forConstantValue: value))
@@ -40,10 +40,10 @@ extension NSPredicate: AnyEquatablePredicate {
     /// - Parameter filter: An instance of EquatableFilter representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Equatable>(
         from filter: EquatableFilter<Value>,
         on keyPath: KeyPath<some Any, Value?>
-    ) -> NSPredicate where Value: Equatable {
+    ) -> NSPredicate {
         switch filter {
         case let .equalTo(value):
             NSExpression(forKeyPath: keyPath).equalTo(NSExpression(forConstantValue: value))

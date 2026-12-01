@@ -8,7 +8,7 @@
 
 import Foundation
 
-public enum SequenceFilter<S>: Equatable where S: Sequence, S: Equatable, S.Element: Equatable {
+public enum SequenceFilter<S: Sequence & Equatable>: Equatable where S.Element: Equatable {
     case contains(S.Element)
     indirect case or(Self, Self)
     indirect case orMulti([Self])

@@ -16,10 +16,10 @@ extension NSPredicate: OptionalAnyCollectionPredicate {
     /// NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Collection & Equatable>(
         from filter: CollectionFilter<Value>.Optional,
         on keyPath: KeyPath<some Any, Value?>
-    ) -> NSPredicate where Value: Collection, Value: Equatable, Value.Element: Equatable {
+    ) -> NSPredicate where Value.Element: Equatable {
         switch filter {
         case let .orNil(subFilter):
             return NSPredicate.or([

@@ -15,10 +15,10 @@ extension NSPredicate: AnyCollectionPredicate {
     /// - Parameter filter: An instance of SequenceFilter representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Sequence & Equatable>(
         from filter: CollectionFilter<Value>,
         on keyPath: KeyPath<some Any, Value>
-    ) -> NSPredicate where Value: Sequence, Value: Equatable, Value.Element: Equatable {
+    ) -> NSPredicate where Value.Element: Equatable {
         switch filter {
         case let .isIn(values):
             NSExpression(forKeyPath: keyPath).comparisonPredicate(
@@ -46,10 +46,10 @@ extension NSPredicate: AnyCollectionPredicate {
     /// - Parameter filter: An instance of SequenceFilter representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Sequence & Equatable>(
         from filter: CollectionFilter<Value>,
         on keyPath: KeyPath<some Any, Value?>
-    ) -> NSPredicate where Value: Sequence, Value: Equatable, Value.Element: Equatable {
+    ) -> NSPredicate where Value.Element: Equatable {
         switch filter {
         case let .isIn(values):
             NSExpression(forKeyPath: keyPath).comparisonPredicate(
