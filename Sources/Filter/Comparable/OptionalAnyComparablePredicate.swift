@@ -16,8 +16,11 @@ public protocol OptionalAnyComparablePredicate: AnyComparablePredicate, Optional
     ///  - keyPath: KeyPath<Root, Value?>
     /// - Returns
     ///  - Output
-    static func build<Value>(from filter: ComparableFilter<Value>.Optional, on keyPath: KeyPath<some Any, Value?>)
-        -> Output where Value: Comparable
+    static func build<Value: Comparable>(
+        from filter: ComparableFilter<Value>.Optional,
+        on keyPath: KeyPath<some Any, Value?>
+    )
+        -> Output
 }
 
 extension OptionalAnyComparablePredicate {

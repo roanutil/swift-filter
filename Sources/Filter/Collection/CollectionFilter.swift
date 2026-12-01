@@ -8,7 +8,7 @@
 
 import Foundation
 
-public enum CollectionFilter<C>: Equatable where C: Collection, C: Equatable, C.Element: Equatable {
+public enum CollectionFilter<C: Collection & Equatable>: Equatable where C.Element: Equatable {
     case isIn(C)
     case sequence(SequenceFilter<C>)
     indirect case or(Self, Self)

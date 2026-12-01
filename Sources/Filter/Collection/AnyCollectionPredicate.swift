@@ -17,8 +17,8 @@ public protocol AnyCollectionPredicate {
     ///  - keyPath: KeyPath<Root, Value>
     /// - Returns
     ///  - Output
-    static func build<Value>(from filter: CollectionFilter<Value>, on keyPath: KeyPath<some Any, Value>) -> Output
-        where Value: Collection
+    static func build<Value: Collection>(from filter: CollectionFilter<Value>, on keyPath: KeyPath<some Any, Value>)
+        -> Output
 }
 
 extension AnyCollectionPredicate {

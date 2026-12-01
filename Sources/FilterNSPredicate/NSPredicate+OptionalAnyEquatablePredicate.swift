@@ -15,10 +15,10 @@ extension NSPredicate: OptionalAnyEquatablePredicate {
     /// - Parameter filter: An instance of EquatableFilter.Optional representing the logic of the resulting NSPredicate.
     /// - Parameter keyPath: A keypath instructing what value to use for evaluating the predicate.
     @inlinable
-    public static func build<Value>(
+    public static func build<Value: Equatable>(
         from filter: EquatableFilter<Value>.Optional,
         on keyPath: KeyPath<some Any, Value?>
-    ) -> NSPredicate where Value: Equatable {
+    ) -> NSPredicate {
         switch filter {
         case let .orNil(subFilter):
             return NSPredicate.or([

@@ -17,8 +17,8 @@ public protocol AnySequencePredicate {
     ///  - keyPath: KeyPath<Root, Value>
     /// - Returns
     ///  - Output
-    static func build<Value>(from filter: SequenceFilter<Value>, on keyPath: KeyPath<some Any, Value>) -> Output
-        where Value: Sequence
+    static func build<Value: Sequence>(from filter: SequenceFilter<Value>, on keyPath: KeyPath<some Any, Value>)
+        -> Output
 }
 
 extension AnySequencePredicate {

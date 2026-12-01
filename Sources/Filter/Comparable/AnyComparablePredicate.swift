@@ -16,8 +16,8 @@ public protocol AnyComparablePredicate: AnyEquatablePredicate {
     ///  - keyPath: KeyPath<Root, Value>
     /// - Returns
     ///  - Output
-    static func build<Value>(from filter: ComparableFilter<Value>, on keyPath: KeyPath<some Any, Value>) -> Output
-        where Value: Comparable
+    static func build<Value: Comparable>(from filter: ComparableFilter<Value>, on keyPath: KeyPath<some Any, Value>)
+        -> Output
 }
 
 extension AnyComparablePredicate {
